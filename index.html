@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fusshaus – Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal:        #1A5C6B;
+    --teal-mid:    #2E7D8F;
+    --teal-light:  #E8F4F0;
+    --cream:       #F7F3EE;
+    --sand:        #D4A96A;
+    --sand-light:  #FAF3E8;
+    --text:        #222222;
+    --muted:       #6B7280;
+    --border:      #E2E8E6;
+    --white:       #FFFFFF;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #ECEAE6;
+    color: var(--text);
+    padding: 40px 24px;
+  }
+
+  /* ── Screen wrapper ── */
+  .screen-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 48px 0 12px;
+  }
+  .screen-label:first-of-type { margin-top: 0; }
+
+  .screen {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 32px rgba(0,0,0,.10);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ══════════════════════════════════════════════
+     SHARED NAV
+  ══════════════════════════════════════════════ */
+  .nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: .01em;
+  }
+  .nav-logo span {
+    font-weight: 400;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: 8px;
+    letter-spacing: .03em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: .02em;
+  }
+  .nav-links a.active { color: var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 2px; }
+  .nav-cta {
+    background: var(--teal);
+    color: var(--white) !important;
+    padding: 9px 20px;
+    border-radius: 100px;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none;
+    letter-spacing: .02em;
+  }
+
+  /* ══════════════════════════════════════════════
+     SCREEN 1 — HOME
+  ══════════════════════════════════════════════ */
+
+  /* Hero */
+  .hero {
+    background: var(--cream);
+    padding: 72px 40px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-arc {
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%);
+    opacity: .12;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--text);
+    max-width: 520px;
+    margin-bottom: 8px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+  .hero-subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 420px;
+    margin: 16px 0 36px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--teal);
+    border: 1.5px solid var(--teal);
+    padding: 13px 28px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 28px;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; background: var(--sand); border-radius: 50%; }
+
+  /* Servicios */
+  .services-section {
+    padding: 56px 40px 48px;
+    background: var(--white);
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 40px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .service-card {
+    background: var(--teal-light);
+    border-radius: 12px;
+    padding: 24px 20px;
+    position: relative;
+  }
+  .service-card:nth-child(4),
+  .service-card:nth-child(5),
+  .service-card:nth-child(6) {
+    background: var(--sand-light);
+  }
+  .service-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--teal);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 18px;
+  }
+  .service-card:nth-child(4) .service-icon,
+  .service-card:nth-child(5) .service-icon,
+  .service-card:nth-child(6) .service-icon {
+    background: var(--sand);
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .service-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* Locales strip */
+  .locales-strip {
+    background: var(--teal);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .locale-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .locale-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .locale-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .locale-addr {
+    font-size: 12px;
+    color: rgba(255,255,255,.65);
+  }
+  .locale-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,.2);
+  }
+  .locales-cta {
+    background: var(--white);
+    color: var(--teal);
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* WhatsApp fab */
+  .wa-fab {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 24px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+  }
+  .wa-button {
+    background: #25D366;
+    color: var(--white);
+    border-radius: 100px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(37,211,102,.3);
+  }
+
+  /* ══════════════════════════════════════════════
+     SCREENS 2 & 3 — TURNERA
+  ══════════════════════════════════════════════ */
+
+  .turnera-header {
+    background: var(--teal);
+    padding: 28px 40px 24px;
+  }
+  .turnera-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .steps-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.4);
+    color: rgba(255,255,255,.5);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step.active .step-num {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--teal);
+  }
+  .step.done .step-num {
+    background: rgba(255,255,255,.2);
+    border-color: rgba(255,255,255,.4);
+    color: var(--white);
+  }
+  .step-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,.5);
+    white-space: nowrap;
+  }
+  .step.active .step-label { color: var(--white); font-weight: 600; }
+  .step.done .step-label  { color: rgba(255,255,255,.7); }
+  .step-line {
+    flex: 0 0 32px;
+    height: 1px;
+    background: rgba(255,255,255,.25);
+    margin: 0 8px;
+  }
+
+  .turnera-body {
+    padding: 36px 40px 40px;
+    background: var(--cream);
+    min-height: 420px;
+  }
+
+  .turnera-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .turnera-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  /* Locales toggle (step 1) */
+  .toggle-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .toggle-option {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    border-radius: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    position: relative;
+  }
+  .toggle-option.selected {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+  .toggle-option .check {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 18px; height: 18px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+  }
+  .toggle-option.selected .check { display: flex; }
+  .toggle-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .toggle-addr {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Servicios select (step 1) */
+  .field-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 10px;
+  }
+  .service-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .chip {
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .chip.selected {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* Prof cards (step 1) */
+  .prof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .prof-card {
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .prof-card.selected {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+  .prof-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    overflow: hidden;
+  }
+  .prof-card.selected .prof-avatar { background: var(--teal); }
+  .prof-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .prof-tag {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .prof-card.any {
+    border-style: dashed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Step 1 bottom */
+  .turnera-footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* ── Step 2: calendario ── */
+  .calendar-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .calendar-panel {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .cal-month {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .cal-nav {
+    display: flex;
+    gap: 6px;
+  }
+  .cal-nav button {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--white);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  .cal-day-name {
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--muted);
+    padding: 4px 0;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .cal-day.other { color: #CCC; }
+  .cal-day.today {
+    border: 1.5px solid var(--teal);
+    color: var(--teal);
+    font-weight: 600;
+  }
+  .cal-day.selected {
+    background: var(--teal);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .cal-day.unavailable { color: #DDD; cursor: default; }
+  .cal-day:hover:not(.unavailable):not(.selected):not(.other) {
+    background: var(--teal-light);
+  }
+
+  /* Horarios */
+  .slots-panel {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+  .slots-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .slots-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .slots-group-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .slot {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 0;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .slot.selected {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .slot.taken {
+    color: #CCC;
+    border-color: #EEE;
+    text-decoration: line-through;
+    cursor: default;
+  }
+  .slot:hover:not(.taken):not(.selected) {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* Resumen turno */
+  .resumen-card {
+    background: var(--teal-light);
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid rgba(26,92,107,.15);
+    margin-top: 12px;
+  }
+  .resumen-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 10px;
+  }
+  .resumen-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .resumen-row .label { color: var(--muted); }
+  .resumen-row .value { font-weight: 600; color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN 1 – HOME
+══════════════════════════════════════════════ -->
+<p class="screen-label">Pantalla 1 — Home</p>
+<div class="screen">
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-logo">Fusshaus <span>Podología UBA</span></div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Inicio</a></li>
+      <li><a href="#">Servicios</a></li>
+      <li><a href="#">Nosotras</a></li>
+      <li><a href="#">Contacto</a></li>
+      <li><a href="#" class="nav-cta">Sacar turno</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <!-- Arc SVG signature element -->
+    <svg class="hero-arc" width="320" height="320" viewBox="0 0 320 320" fill="none">
+      <path d="M 320 280 Q 160 -40 0 180" stroke="#1A5C6B" stroke-width="2.5" fill="none"/>
+      <path d="M 320 240 Q 180 -20 20 200" stroke="#1A5C6B" stroke-width="1.5" fill="none"/>
+    </svg>
+
+    <p class="hero-eyebrow">Villa del Parque · Villa Pueyrredón · Más de 20 años</p>
+    <h1 class="hero-title">Tus pies en<br><em>las mejores manos</em></h1>
+    <p class="hero-subtitle">Atención podológica universitaria, personalizada y cercana. Turnos disponibles en ambos consultorios.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Sacar turno online
+      </a>
+      <a href="#" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8A8.5 8.5 0 0 1 3 11.5C3 6.8 6.8 3 11.5 3s8.5 3.8 8.5 8.5z"/><path d="m22 22-3.5-3.5"/></svg>
+        Ver servicios
+      </a>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Podólogos recibidos en UBA · Atención personalizada
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="services-section">
+    <p class="section-eyebrow">Nuestros servicios</p>
+    <h2 class="section-title">Cuidado integral del pie</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🦶</div>
+        <div class="service-name">Podología clínica</div>
+        <div class="service-desc">Diagnóstico y tratamiento de patologías del pie por profesionales universitarios.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💊</div>
+        <div class="service-name">Pie diabético</div>
+        <div class="service-desc">Atención especializada para pacientes con diabetes y anticoagulados.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏃</div>
+        <div class="service-name">Plantillas ortopédicas</div>
+        <div class="service-desc">Evaluación postural y confección de plantillas a medida.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Reflexología</div>
+        <div class="service-desc">Técnica terapéutica que trabaja sobre zonas reflejas del pie.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💅</div>
+        <div class="service-name">Pedicuría</div>
+        <div class="service-desc">Cuidado estético profesional del pie, con criterio clínico.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📚</div>
+        <div class="service-name">Cursos</div>
+        <div class="service-desc">Formación en reflexología y pedicuría para profesionales y público general.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Locales -->
+  <div class="locales-strip">
+    <div class="locale-item">
+      <div class="locale-icon">📍</div>
+      <div>
+        <div class="locale-name">Villa del Parque</div>
+        <div class="locale-addr">Cuenca 2539 · Lun–Sáb</div>
+      </div>
+    </div>
+    <div class="locale-divider"></div>
+    <div class="locale-item">
+      <div class="locale-icon">📍</div>
+      <div>
+        <div class="locale-name">Villa Pueyrredón</div>
+        <div class="locale-addr">Artigas 4652 · Lun–Sáb</div>
+      </div>
+    </div>
+    <div class="locale-divider"></div>
+    <a href="#" class="locales-cta">Cómo llegar →</a>
+  </div>
+
+  <!-- WA bar -->
+  <div class="wa-fab">
+    <a href="#" class="wa-button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      Consultanos por WhatsApp
+    </a>
+  </div>
+
+</div><!-- /screen 1 -->
+
+
+<!-- ══════════════════════════════════════════════
+     SCREEN 2 – TURNERA: SERVICIO + PROFESIONAL
+══════════════════════════════════════════════ -->
+<p class="screen-label">Pantalla 2 — Turno: elegir servicio y profesional</p>
+<div class="screen">
+
+  <div class="turnera-header">
+    <div class="turnera-logo">Fusshaus · Reserva de turno</div>
+    <div class="steps-bar">
+      <div class="step active">
+        <div class="step-num">1</div>
+        <div class="step-label">Servicio y profesional</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-label">Fecha y hora</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-label">Tus datos</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-label">Confirmación</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="turnera-body">
+
+    <h2 class="turnera-title">¿En qué consultorio?</h2>
+    <p class="turnera-sub">Seleccioná la sede más conveniente para vos.</p>
+
+    <div class="toggle-group">
+      <div class="toggle-option selected">
+        <div class="check">✓</div>
+        <div class="toggle-name">Villa del Parque</div>
+        <div class="toggle-addr">Cuenca 2539</div>
+      </div>
+      <div class="toggle-option">
+        <div class="check">✓</div>
+        <div class="toggle-name">Villa Pueyrredón</div>
+        <div class="toggle-addr">Artigas 4652</div>
+      </div>
+    </div>
+
+    <p class="field-label">¿Qué servicio necesitás?</p>
+    <div class="service-chips">
+      <div class="chip selected">Podología clínica</div>
+      <div class="chip">Pie diabético</div>
+      <div class="chip">Plantillas ortopédicas</div>
+      <div class="chip">Reflexología</div>
+      <div class="chip">Pedicuría</div>
+      <div class="chip">Cursos</div>
+    </div>
+
+    <p class="field-label">¿Con qué profesional?</p>
+    <div class="prof-grid">
+      <div class="prof-card any">
+        <div class="prof-avatar" style="font-size:22px;">🎲</div>
+        <div class="prof-name">Cualquier profesional</div>
+        <div class="prof-tag">Mayor disponibilidad</div>
+      </div>
+      <div class="prof-card selected">
+        <div class="prof-avatar">👩</div>
+        <div class="prof-name">Dra. M. González</div>
+        <div class="prof-tag">Podóloga UBA</div>
+      </div>
+      <div class="prof-card">
+        <div class="prof-avatar">👩</div>
+        <div class="prof-name">Dra. L. Pereyra</div>
+        <div class="prof-tag">Podóloga UBA</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="turnera-footer">
+    <a href="#" class="btn-primary">Siguiente: elegir fecha →</a>
+  </div>
+
+</div><!-- /screen 2 -->
+
+
+<!-- ══════════════════════════════════════════════
+     SCREEN 3 – TURNERA: FECHA Y HORA
+══════════════════════════════════════════════ -->
+<p class="screen-label">Pantalla 3 — Turno: elegir fecha y hora</p>
+<div class="screen">
+
+  <div class="turnera-header">
+    <div class="turnera-logo">Fusshaus · Reserva de turno</div>
+    <div class="steps-bar">
+      <div class="step done">
+        <div class="step-num">✓</div>
+        <div class="step-label">Servicio y profesional</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step active">
+        <div class="step-num">2</div>
+        <div class="step-label">Fecha y hora</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-label">Tus datos</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-label">Confirmación</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="turnera-body">
+    <h2 class="turnera-title">Elegí fecha y horario</h2>
+    <p class="turnera-sub">Dra. M. González · Podología clínica · Villa del Parque</p>
+
+    <div class="calendar-layout">
+
+      <!-- Calendario -->
+      <div class="calendar-panel">
+        <div class="cal-header">
+          <div class="cal-month">Junio 2025</div>
+          <div class="cal-nav">
+            <button>‹</button>
+            <button>›</button>
+          </div>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-day-name">DO</div>
+          <div class="cal-day-name">LU</div>
+          <div class="cal-day-name">MA</div>
+          <div class="cal-day-name">MI</div>
+          <div class="cal-day-name">JU</div>
+          <div class="cal-day-name">VI</div>
+          <div class="cal-day-name">SÁ</div>
+
+          <!-- Week 1 -->
+          <div class="cal-day other">25</div>
+          <div class="cal-day other">26</div>
+          <div class="cal-day other">27</div>
+          <div class="cal-day other">28</div>
+          <div class="cal-day other">29</div>
+          <div class="cal-day other">30</div>
+          <div class="cal-day other">31</div>
+          <!-- Week 2 -->
+          <div class="cal-day">1</div>
+          <div class="cal-day">2</div>
+          <div class="cal-day">3</div>
+          <div class="cal-day">4</div>
+          <div class="cal-day">5</div>
+          <div class="cal-day">6</div>
+          <div class="cal-day">7</div>
+          <!-- Week 3 -->
+          <div class="cal-day">8</div>
+          <div class="cal-day">9</div>
+          <div class="cal-day today">10</div>
+          <div class="cal-day">11</div>
+          <div class="cal-day">12</div>
+          <div class="cal-day">13</div>
+          <div class="cal-day">14</div>
+          <!-- Week 4 -->
+          <div class="cal-day unavailable">15</div>
+          <div class="cal-day">16</div>
+          <div class="cal-day">17</div>
+          <div class="cal-day selected">18</div>
+          <div class="cal-day">19</div>
+          <div class="cal-day">20</div>
+          <div class="cal-day">21</div>
+          <!-- Week 5 -->
+          <div class="cal-day">22</div>
+          <div class="cal-day">23</div>
+          <div class="cal-day">24</div>
+          <div class="cal-day">25</div>
+          <div class="cal-day">26</div>
+          <div class="cal-day">27</div>
+          <div class="cal-day">28</div>
+          <!-- Week 6 -->
+          <div class="cal-day">29</div>
+          <div class="cal-day">30</div>
+          <div class="cal-day other">1</div>
+          <div class="cal-day other">2</div>
+          <div class="cal-day other">3</div>
+          <div class="cal-day other">4</div>
+          <div class="cal-day other">5</div>
+        </div>
+      </div>
+
+      <!-- Horarios -->
+      <div class="slots-panel">
+        <div class="slots-date">Miércoles 18 de junio</div>
+        <div class="slots-sub">Dra. M. González · 8 turnos disponibles</div>
+
+        <div class="slots-group-label">Mañana</div>
+        <div class="slots-grid">
+          <div class="slot taken">09:00</div>
+          <div class="slot taken">09:30</div>
+          <div class="slot">10:00</div>
+          <div class="slot">10:30</div>
+          <div class="slot selected">11:00</div>
+          <div class="slot">11:30</div>
+        </div>
+
+        <div class="slots-group-label">Tarde</div>
+        <div class="slots-grid">
+          <div class="slot">14:00</div>
+          <div class="slot">14:30</div>
+          <div class="slot">15:00</div>
+          <div class="slot taken">15:30</div>
+          <div class="slot">16:00</div>
+          <div class="slot taken">16:30</div>
+        </div>
+
+        <div class="resumen-card">
+          <div class="resumen-title">Tu turno</div>
+          <div class="resumen-row"><span class="label">Servicio</span><span class="value">Podología clínica</span></div>
+          <div class="resumen-row"><span class="label">Profesional</span><span class="value">Dra. M. González</span></div>
+          <div class="resumen-row"><span class="label">Fecha</span><span class="value">Mié 18 de junio</span></div>
+          <div class="resumen-row"><span class="label">Hora</span><span class="value">11:00 hs</span></div>
+          <div class="resumen-row"><span class="label">Sede</span><span class="value">Villa del Parque</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="turnera-footer" style="justify-content: space-between;">
+    <a href="#" class="btn-secondary" style="font-size:13px; padding: 10px 20px;">← Volver</a>
+    <a href="#" class="btn-primary">Siguiente: mis datos →</a>
+  </div>
+
+</div><!-- /screen 3 -->
+
+</body>
+</html>
